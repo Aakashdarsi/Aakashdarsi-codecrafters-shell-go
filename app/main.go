@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -14,8 +15,20 @@ func main() {
 		if err != nil {
 			log.Fatal(err)
 		} else {
-			var commands = command[:len(command)-1]
-			fmt.Printf("%s: command not found\n", commands)
+			var commands = strings.Split(command[:len(command)-1], " ")
+			if commands[0] == "exit" {
+				var statusCode = commands[1]
+				switch statusCode {
+				case "0":
+					os.Exit(0)
+				case "1":
+					os.Exit(1)
+				default:
+
+				}
+			} else {
+				fmt.Printf("%s: command not found\n", commands[0])
+			}
 		}
 	}
 
