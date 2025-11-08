@@ -16,6 +16,7 @@ func main() {
 			log.Fatal(err)
 		} else {
 			var commands = strings.Split(command[:len(command)-1], " ")
+
 			if commands[0] == "exit" {
 				var statusCode = commands[1]
 				switch statusCode {
@@ -26,6 +27,8 @@ func main() {
 				default:
 
 				}
+			} else if commands[0] == "echo" {
+				fmt.Println(strings.Join(commands[1:], " "))
 			} else {
 				fmt.Printf("%s: command not found\n", commands[0])
 			}
