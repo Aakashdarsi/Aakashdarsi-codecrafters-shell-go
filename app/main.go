@@ -8,6 +8,7 @@ import (
 )
 
 func main() {
+	fmt.Print("$ ")
 	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
 	if err != nil {
 		log.Fatal(err)
