@@ -1,11 +1,18 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"log"
 	"os"
 )
 
 func main() {
-	// TODO: Uncomment the code below to pass the first stage
-	fmt.Fprint(os.Stdout, "$ ")
+	command, err := bufio.NewReader(os.Stdin).ReadString('\n')
+	if err != nil {
+		log.Fatal(err)
+	} else {
+		var commands = command[:len(command)-1]
+		fmt.Printf("%s: command not found\n", commands)
+	}
 }
